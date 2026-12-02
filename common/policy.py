@@ -30,7 +30,17 @@ PRODUCTS = {
                  "free": "All documents and free designs, with a small Fixibill watermark", "paid": []},
     "fixicash": {"name": "Fixicash", "url": "https://fixicash.com", "what": "Daily gold, silver, petrol, diesel, LPG and dollar rates, and everyday money calculators",
                  "free": "All rates and tools are free", "paid": []},
-    "fixitype": {"name": "Fixitype", "url": "https://fixitype.com", "what": "Calculators, converters and Hindi typing tools for India",
+    "fixiwealth": {"name": "Fixiwealth", "url": "https://fixiwealth.com", "what": "Savings, investment and loan calculators for India",
+                 "free": "All calculators are free", "paid": []},
+    "fixivideo": {"name": "Fixivideo", "url": "https://fixivideo.com", "what": "Free in-browser video tools: compress, trim, convert, video to MP3 and GIF, screen recorder",
+                 "free": "All tools are free; videos are processed on your own device", "paid": []},
+    "fixiyatra": {"name": "Fixiyatra", "url": "https://fixiyatra.com", "what": "Hindi pilgrimage guides (yatra guides) and free trip-planning tools",
+                 "free": "All guides and tools are free", "paid": []},
+    "fixitravel": {"name": "Fixitravel", "url": "https://fixitravel.com", "what": "Visa guides for Indian passport holders and free trip budget, forex and currency tools",
+                 "free": "All guides and tools are free", "paid": []},
+    "fixicards": {"name": "Fixicards", "url": "https://fixicards.com", "what": "Free tools to get more value from your credit cards: best card per spend, points value, fee waivers and billing dates",
+                 "free": "All tools are free", "paid": []},
+    "fixitype": {"name": "Fixitype", "url": "https://fixitype.com", "what": "Free writing tools: grammar checker, paraphrasing, Hindi typing, word counter and text tools",
                  "free": "All tools are free", "paid": []},
 }
 

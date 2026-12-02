@@ -14,13 +14,18 @@ from html import escape as E
 
 SITES = [
     ("fixikit", "Fixikit", "fixikit.com", "सारी Fixi साइटें", "All Fixi websites"),
-    ("fixitype", "Fixitype", "fixitype.com", "कैलकुलेटर, हिंदी टाइपिंग", "Calculators & converters"),
+    ("fixitype", "Fixitype", "fixitype.com", "ग्रामर, हिंदी टाइपिंग, शब्द गिनती", "Grammar, Hindi typing & word tools"),
     ("fixifile", "Fixifile", "fixifile.com", "PDF के सारे काम", "PDF tools"),
     ("fixipic", "Fixipic", "fixipic.com", "परीक्षा की फ़ोटो-सिग्नेचर", "Exam photo & signature"),
     ("fixicard", "Fixicard", "fixicard.com", "बायोडाटा, रिज़्यूमे, कार्ड", "Biodata, resume & cards"),
     ("fixibill", "Fixibill", "fixibill.com", "GST बिल, रसीद, UPI QR", "GST bills, receipts, UPI QR"),
     ("fixideck", "Fixideck", "fixideck.com", "AI से प्रेज़ेंटेशन", "AI presentations"),
     ("fixicash", "Fixicash", "fixicash.com", "आज का सोना-पेट्रोल भाव", "Daily gold & fuel rates"),
+    ("fixiwealth", "Fixiwealth", "fixiwealth.com", "SIP, FD, PPF, लोन calculator", "SIP, FD, PPF & loan calculators"),
+    ("fixivideo", "Fixivideo", "fixivideo.com", "वीडियो छोटा, कट, MP3, GIF", "Compress, trim & convert video"),
+    ("fixiyatra", "Fixiyatra", "fixiyatra.com", "तीर्थ यात्रा गाइड और प्लानर", "Pilgrimage guides & planner"),
+    ("fixicards", "Fixicards", "fixicards.com", "अपने कार्ड से ज़्यादा फ़ायदा", "Use your credit cards smarter"),
+    ("fixitravel", "Fixitravel", "fixitravel.com", "विदेश यात्रा: वीज़ा, बजट, फ़ॉरेक्स", "Visa, budget & forex for trips abroad"),
     ("filedost", "FileDost", "filedost.com", "सरकारी काम की गाइड", "Sarkari paperwork guide"),
 ]
 
