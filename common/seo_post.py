@@ -93,7 +93,7 @@ def norm(s):
     return re.sub(r"(\d)\s+(kb|mb|lpa|lakh|crore)", r"\1\2", s).strip()
 
 
-STOP = {"in", "for", "to", "the", "of", "a", "online", "free", "today", "kaise", "ke", "liye"}
+STOP = {"in", "for", "to", "the", "of", "a", "and", "online", "free", "today", "kaise", "ke", "liye"}
 
 
 def has(kw, text):
@@ -131,7 +131,7 @@ def fix_title(site, title, kw):
         core, sep, tail = (t.rpartition(" | ") if " | " in t else (t, "", ""))
         if dev(core):  # Hindi title: add the Roman-script search phrase people type
             m = re.search(r"[:—–]", core)
-            core = (core[:m.start()] + f" ({nice(kw)})" + core[m.start():]) if m else f"{core} ({nice(kw)})"
+            core = (core[:m.start()].rstrip() + f" ({nice(kw)})" + (" " if core[m.start()] in "—–" else "") + core[m.start():]) if m else f"{core} ({nice(kw)})"
         else:
             core = f"{nice(kw)}: {core}"
         t = core + (sep + tail if sep else "")
@@ -179,7 +179,7 @@ def process(site, root):
         content = rel.split("/")[0] not in kwmap.SKIP and "noindex" not in robots
         if content:
             kw, sec = kwmap.keywords(site, rel)
-            nt = fix_title(site, title, kw); nd = fix_desc(site, desc, kw)
+            nt = fix_title(site, title, kw) if rel else html.unescape(title); nd = fix_desc(site, desc, kw)
             t = re.sub(r"<title>.*?</title>", "<title>" + html.escape(nt, quote=False) + "</title>", t, count=1, flags=re.S)
             if nd: t = set_meta(t, "description", nd)
             kws = [kw] + [s for s in sec if s.lower() != kw.lower()][:6]
