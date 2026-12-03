@@ -94,3 +94,5 @@ table.t td:first-child{white-space:nowrap}
 .top .wm span{color:var(--ink)!important}
 .hero .wrap span{color:#927416!important}
 .tile span.ch.eq{background-color:rgba(255,255,255,.78)!important;border-color:var(--line)!important}
+.chips{line-height:2.1;font-size:.95rem}.chips a{white-space:nowrap}
+.note+h2{margin-top:28px}

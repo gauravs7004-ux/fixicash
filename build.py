@@ -19,7 +19,8 @@ MON = ["जनवरी", "फ़रवरी", "मार्च", "अप्र
 def hd(d): y, m, dd = d.split("-"); return f"{int(dd)} {MON[int(m)-1]} {y}"
 TODAY = L["date"]; TD = hd(TODAY)
 CITY = {"delhi": "दिल्ली", "mumbai": "मुंबई", "kolkata": "कोलकाता", "chennai": "चेन्नई", "bengaluru": "बेंगलुरु", "hyderabad": "हैदराबाद",
-        "jaipur": "जयपुर", "noida": "नोएडा", "gurugram": "गुरुग्राम", "chandigarh": "चंडीगढ़", "ahmedabad": "अहमदाबाद", "lucknow": "लखनऊ", "patna": "पटना", "pune": "पुणे", "bhopal": "भोपाल"}
+        "jaipur": "जयपुर", "noida": "नोएडा", "gurugram": "गुरुग्राम", "chandigarh": "चंडीगढ़", "ahmedabad": "अहमदाबाद", "lucknow": "लखनऊ", "patna": "पटना", "pune": "पुणे", "bhopal": "भोपाल",
+        "bhubaneswar": "भुवनेश्वर", "thiruvananthapuram": "तिरुवनंतपुरम"}
 CITY_EN = {k: k.capitalize() for k in CITY}; CITY_EN["bengaluru"] = "Bengaluru"
 
 def inr(n, d=0):
@@ -279,12 +280,12 @@ def build_fuel(kind):
         fh, fld = faq(qs)
         write(f"{slug}{c}/", page(f"{slug}{c}/", f"{CITY_EN[c]} {'Petrol' if kind == 'petrol' else 'Diesel'} Price Today: {CITY[c]} में {nm} का दाम ({TD}) | Fixicash",
             f"{CITY[c]} में आज {TD} को {nm} {inr(v[i], 2)} प्रति लीटर। पिछले दिनों का भाव और सफ़र का fuel ख़र्च calculator।",
-            h + f'<section class="sec"><div class="wrap narrow"><h2>{CITY[c]}: पिछले दिनों का {nm}</h2>{hist_table(hist, ["तारीख़", "प्रति लीटर"])}<p class="note"><a href="/trip-fuel-cost-calculator/">{CITY[c]} के भाव से सफ़र का ख़र्च निकालें →</a></p></div></section>{fh}', ld=[crld, fld], active="petrol-price-today/"))
+            h + f'<section class="sec"><div class="wrap narrow"><h2>{CITY[c]}: पिछले दिनों का {nm}</h2>{hist_table(hist, ["तारीख़", "प्रति लीटर"])}<p class="note"><a href="/trip-fuel-cost-calculator/">{CITY[c]} के भाव से सफ़र का ख़र्च निकालें →</a></p><h2>दूसरे शहरों में {nm}</h2><p class="chips">{" · ".join(f'<a href="/{slug}{o}/">{CITY[o]}</a>' for o in f if o != c)}</p></div></section>{fh}', ld=[crld, fld], active="petrol-price-today/"))
 
 def build_lpg():
     lp = L.get("lpg")
     if not lp: return
-    rows = "".join(f'<tr><td>{CITY[c]}</td><td class="num">{inr(v, 2 if v % 1 else 0)}</td></tr>' for c, v in lp.items())
+    rows = "".join(f'<tr><td><a href="/lpg-cylinder-price/{c}/">{CITY[c]}</a></td><td class="num">{inr(v, 2 if v % 1 else 0)}</td></tr>' for c, v in lp.items())
     h, crld = hero("LPG सिलेंडर का भाव", "14.2 kg घरेलू सिलेंडर का भाव, शहर के हिसाब से। भाव आम तौर पर हर महीने की 1 तारीख़ को तय होते हैं।", [("LPG सिलेंडर", None)],
                    f'<div class="tiles s3">{"".join(tile(CITY[c], inr(lp[c], 2 if lp[c] % 1 else 0), "14.2 kg सिलेंडर", "", "lpg-cylinder-price/") for c in ("delhi", "mumbai", "kolkata") if c in lp)}</div>{UPD}')
     qs = [("दिल्ली में LPG सिलेंडर कितने का है?", f"दिल्ली में 14.2 kg घरेलू सिलेंडर <b>{inr(lp.get('delhi', 0), 0)}</b> का है।"),
@@ -293,6 +294,21 @@ def build_lpg():
     write("lpg-cylinder-price/", page("lpg-cylinder-price/", "LPG Cylinder Price Today: 14.2 kg गैस सिलेंडर का भाव, शहर अनुसार | Fixicash",
         f"14.2 kg घरेलू LPG सिलेंडर का भाव: दिल्ली {inr(lp.get('delhi', 0), 0)}, मुंबई, कोलकाता, चेन्नई समेत बड़े शहर। भाव कब बदलता है, उज्ज्वला subsidy।",
         h + f'<section class="sec"><div class="wrap narrow"><h2>शहर के हिसाब से (14.2 kg)</h2>{hist_table(rows, ["शहर", "भाव"])}</div></section>{fh}', ld=[crld, fld], active="lpg-cylinder-price/"))
+
+def build_lpg_cities():
+    lp = L.get("lpg") or {}
+    for c, v in lp.items():
+        p = f"lpg-cylinder-price/{c}/"; val = inr(v, 2 if v % 1 else 0)
+        hist = "".join(f'<tr><td>{hd(r["date"])}</td><td class="num">{inr(r["lpg"][c], 2 if r["lpg"][c] % 1 else 0)}</td></tr>' for r in H if get(r, ["lpg", c]))
+        h, crld = hero(f"{CITY[c]} में LPG सिलेंडर का भाव", f"{CITY[c]} में 14.2 kg घरेलू गैस सिलेंडर {val} का है ({TD})।", [("LPG सिलेंडर", "lpg-cylinder-price/"), (CITY[c], None)],
+                       f'<div class="tiles s3">{tile("14.2 kg सिलेंडर", val, CITY[c], "", p)}</div>{UPD}')
+        qs = [(f"{CITY[c]} में गैस सिलेंडर कितने का है?", f"{TD} को {CITY[c]} में 14.2 kg घरेलू LPG सिलेंडर <b>{val}</b> का है।"),
+              ("सिलेंडर का भाव कब बदलता है?", "तेल कंपनियाँ आम तौर पर हर महीने की 1 तारीख़ को LPG का भाव तय करती हैं। बीच में बदलाव कम होता है।")]
+        fh, fld = faq(qs)
+        others = " · ".join(f'<a href="/lpg-cylinder-price/{o}/">{CITY[o]}</a>' for o in lp if o != c)
+        write(p, page(p, f"{CITY_EN[c]} LPG Cylinder Price Today: {CITY[c]} में गैस सिलेंडर का भाव ({TD}) | Fixicash",
+            f"{CITY[c]} में आज 14.2 kg घरेलू LPG सिलेंडर {val} का। पिछले भाव, कब बदलता है और दूसरे शहरों का भाव।",
+            h + f'<section class="sec"><div class="wrap narrow"><h2>{CITY[c]}: पिछले भाव</h2>{hist_table(hist, ["तारीख़", "14.2 kg"])}<h2>दूसरे शहरों में सिलेंडर</h2><p class="chips">{others}</p></div></section>{fh}', ld=[crld, fld], active="lpg-cylinder-price/"))
 
 def build_usd():
     u = L["usd"]
@@ -340,5 +356,5 @@ def seo():
 if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
-    assets(); build_home(); build_gold(); build_silver(); build_fuel("petrol"); build_fuel("diesel"); build_lpg(); build_usd(); build_tools(); build_legal(); seo()
+    assets(); build_home(); build_gold(); build_silver(); build_fuel("petrol"); build_fuel("diesel"); build_lpg(); build_lpg_cities(); build_usd(); build_tools(); build_legal(); seo()
     print("pages:", len(PAGES), "date:", TODAY)
