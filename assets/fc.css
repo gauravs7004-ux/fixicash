@@ -90,7 +90,7 @@ table.t td:first-child{white-space:nowrap}
 .tile span.ch.up{color:#931E15!important}
 .tile span.tl{color:#706138!important}
 .tile span.tu{color:var(--ink)!important}
-.wm small{color:var(--ink)!important}
-.wm span{color:var(--ink)!important}
+.top .wm small{color:var(--ink)!important}
+.top .wm span{color:var(--ink)!important}
 .hero .wrap span{color:#927416!important}
 .tile span.ch.eq{background-color:rgba(255,255,255,.78)!important;border-color:var(--line)!important}
