@@ -9,7 +9,12 @@ import policy as POL, footer as FF
 SITE = "https://fixicash.com"; OUT = os.path.join(HERE, "dist"); VER = str(int(time.time()))
 E = lambda s: html.escape(str(s), quote=True)
 R = json.load(open(os.path.join(HERE, "data", "rates.json"), encoding="utf-8"))
-H = R["history"]; L = H[0]
+H = R["history"]; L = dict(H[0])
+ASOF = {}  # if today's record misses a rate, carry the latest earlier one forward (and remember its date)
+for _k in ("gold", "silver", "usd", "fuel", "lpg"):
+    if not L.get(_k):
+        for _r in H[1:]:
+            if _r.get(_k): L[_k] = _r[_k]; ASOF[_k] = _r["date"]; break
 MON = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
 def hd(d): y, m, dd = d.split("-"); return f"{int(dd)} {MON[int(m)-1]} {y}"
 TODAY = L["date"]; TD = hd(TODAY)
@@ -241,7 +246,8 @@ def build_silver():
     if not s: return
     rows = "".join(f'<tr><td>{w}</td><td class="num">{inr(s * k)}</td></tr>' for w, k in (("10 ग्राम", .01), ("100 ग्राम", .1), ("1 kg", 1)))
     hist = "".join(f'<tr><td>{hd(r["date"])}</td><td class="num">{inr(r["silver"])}</td></tr>' for r in H if r.get("silver"))
-    h, crld = hero(f"आज चाँदी का भाव ({TD})", "चाँदी (999 शुद्धता) का सूचक भाव, बिना GST।", [("चाँदी का भाव", None)],
+    SD = hd(ASOF["silver"]) if "silver" in ASOF else TD
+    h, crld = hero(f"चाँदी का भाव ({SD})", "चाँदी (999 शुद्धता) का सूचक भाव, बिना GST।", [("चाँदी का भाव", None)],
                    f'<div class="tiles s3">{tile("चाँदी", inr(s), "प्रति kg", chg(["silver"]), "silver-rate-today/")}{tile("चाँदी", inr(s / 100), "प्रति 10 ग्राम", "", "silver-rate-today/")}</div>{UPD}')
     qs = [("आज चाँदी का भाव क्या है?", f"{TD} को चाँदी का सूचक भाव <b>{inr(s)}</b> प्रति kg, यानी लगभग {inr(s / 100)} प्रति 10 ग्राम है।"),
           ("चाँदी पर कितना GST लगता है?", "चाँदी और चाँदी के गहनों पर 3% GST लगता है, गहनों पर मेकिंग चार्ज अलग।")]
