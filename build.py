@@ -15,6 +15,11 @@ for _k in ("gold", "silver", "usd", "fuel", "lpg"):
     if not L.get(_k):
         for _r in H[1:]:
             if _r.get(_k): L[_k] = _r[_k]; ASOF[_k] = _r["date"]; break
+for _k in ("fuel", "lpg"):  # a city missing today keeps its last known value, so its page never disappears
+    L[_k] = dict(L.get(_k) or {})
+    for _r in H[1:]:
+        for _c, _v in (_r.get(_k) or {}).items():
+            L[_k].setdefault(_c, _v)
 MON = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
 def hd(d): y, m, dd = d.split("-"); return f"{int(dd)} {MON[int(m)-1]} {y}"
 TODAY = L["date"]; TD = hd(TODAY)
