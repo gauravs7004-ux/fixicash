@@ -69,3 +69,28 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 table.t td:first-child{white-space:nowrap}
+/*light-v1*/
+.top{background:rgba(255,255,255,.94)!important;color:var(--text)!important;border-bottom:1px solid var(--line)}
+.top a,.top .logo,.top .brand,.top b{color:var(--text)}
+.nav{background:#fff}
+.nav a{color:var(--text)}
+.nav a:hover,.nav a.on{background:#F5ECD5!important;color:var(--ink)!important}
+.hero{background:linear-gradient(180deg,#F5ECD5 0%,var(--paper) 100%)!important;color:var(--text)!important;border-bottom:1px solid var(--line)}
+.hero h1,.hero h2,.hero h3{color:var(--ink)!important}
+.hero .lead,.hero p{color:var(--mut)!important}
+
+.burger span{background:var(--ink)!important}
+.btn.ghost{border-color:var(--line)!important;color:var(--ink)!important;background:#fff!important}
+.crumb a{color:#786730!important}
+.crumb span{color:var(--ink)!important}
+.tile b.num{color:var(--ink)!important}
+.tile small{color:var(--ink)!important}
+.tile span.ch.dn{color:#189061!important}
+.tile span.ch.eq{color:var(--ink)!important}
+.tile span.ch.up{color:#931E15!important}
+.tile span.tl{color:#706138!important}
+.tile span.tu{color:var(--ink)!important}
+.wm small{color:var(--ink)!important}
+.wm span{color:var(--ink)!important}
+.hero .wrap span{color:#927416!important}
+.tile span.ch.eq{background-color:rgba(255,255,255,.78)!important;border-color:var(--line)!important}

@@ -53,8 +53,56 @@ def fix_hex(m):
     return "#%02X%02X%02X%s" % (n + (a.upper(),)) if a else "#%02X%02X%02X" % n
 
 
+FS = re.compile(r'(font-size\s*:\s*)([^;}"!]+)')
+NUM = re.compile(r'(-?\d*\.?\d+)(px|rem)\b')
+CAP = 28.0      # px: sizes above this are calmed
+K = 0.45        # keep 45% of the excess
+
+
+def _calm_px(px):
+    return px if px <= CAP else CAP + (px - CAP) * K
+
+
+def _calm_len(m):
+    v, u = float(m.group(1)), m.group(2)
+    px = v * 16 if u == "rem" else v
+    if px <= CAP:
+        return m.group(0)
+    n = _calm_px(px)
+    return ("%grem" % round(n / 16, 3)) if u == "rem" else ("%gpx" % round(n, 1))
+
+
+def calm_size(val):
+    v = val.strip()
+    if v.startswith("clamp("):
+        inner = v[6:v.rindex(")")] if ")" in v else v[6:]
+        parts = [x.strip() for x in inner.split(",")]
+        if len(parts) == 3:
+            lo = NUM.sub(_calm_len, parts[0]); hi = NUM.sub(_calm_len, parts[2])
+            return "clamp(%s,%s,%s)" % (lo, parts[1], hi) + (" " if val.endswith(" ") else "")
+        return val
+    if "vw" in v and not v.startswith(("min(", "max(")):
+        m = re.fullmatch(r'(\d*\.?\d+)vw', v)
+        if m and float(m.group(1)) > 2.6:
+            return "min(%s,2.9rem)" % v
+        return val
+    if re.fullmatch(r'-?\d*\.?\d+(px|rem)', v):
+        return NUM.sub(_calm_len, v)
+    return val
+
+
+FONT_SH = re.compile(r'(font\s*:\s*(?:(?:\d{3}|normal|bold|italic|oblique)\s+)*)(clamp\([^)]*\)|-?\d*\.?\d+(?:px|rem))')
+
+
+def calm_fonts(text):
+    text = FS.sub(lambda m: m.group(1) + calm_size(m.group(2)), text)
+    text = FONT_SH.sub(lambda m: m.group(1) + calm_size(m.group(2)), text)
+    # very heavy weights look loud: 800/900 -> 700
+    return re.sub(r'font-weight\s*:\s*(800|900)\b', 'font-weight:700', text)
+
+
 def css(text):
-    return HEX.sub(fix_hex, text)
+    return calm_fonts(HEX.sub(fix_hex, text))
 
 
 def html(text):
