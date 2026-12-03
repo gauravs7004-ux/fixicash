@@ -207,7 +207,7 @@ def build_home():
     g = L["gold"]; f = L["fuel"]; lp = L.get("lpg", {})
     tiles = (tile("सोना 24K", inr(g["24"]), "प्रति 10 ग्राम", chg(["gold", "24"]), "gold-rate-today/") +
              tile("सोना 22K", inr(g["22"]), "प्रति 10 ग्राम", chg(["gold", "22"]), "gold-rate-today/", "गहनों वाला") +
-             (tile("चाँदी", inr(L["silver"]), "प्रति kg", chg(["silver"]), "silver-rate-today/") if L.get("silver") else "") +
+             (tile("चाँदी", inr(L["silver"]), "प्रति kg" + (f" · {hd(ASOF['silver'])} का" if "silver" in ASOF else ""), "" if "silver" in ASOF else chg(["silver"]), "silver-rate-today/") if L.get("silver") else "") +
              tile("पेट्रोल · दिल्ली", inr(f["delhi"][0], 2), "प्रति लीटर", chg(["fuel", "delhi", 0], 2), "petrol-price-today/") +
              tile("डीज़ल · दिल्ली", inr(f["delhi"][1], 2), "प्रति लीटर", chg(["fuel", "delhi", 1], 2), "diesel-price-today/") +
              (tile("LPG · दिल्ली", inr(lp["delhi"], 2 if lp["delhi"] % 1 else 0), "14.2 kg सिलेंडर", '<span class="ch eq">महीने की 1 तारीख़ को बदलता है</span>', "lpg-cylinder-price/") if lp.get("delhi") else "") +
@@ -254,7 +254,7 @@ def build_silver():
     hist = "".join(f'<tr><td>{hd(r["date"])}</td><td class="num">{inr(r["silver"])}</td></tr>' for r in H if r.get("silver"))
     SD = hd(ASOF["silver"]) if "silver" in ASOF else TD
     h, crld = hero(f"चाँदी का भाव ({SD})", "चाँदी (999 शुद्धता) का सूचक भाव, बिना GST।", [("चाँदी का भाव", None)],
-                   f'<div class="tiles s3">{tile("चाँदी", inr(s), "प्रति kg", chg(["silver"]), "silver-rate-today/")}{tile("चाँदी", inr(s / 100), "प्रति 10 ग्राम", "", "silver-rate-today/")}</div>{UPD}')
+                   f'<div class="tiles s3">{tile("चाँदी", inr(s), "प्रति kg" + (f" · {hd(ASOF['silver'])} का" if "silver" in ASOF else ""), "" if "silver" in ASOF else chg(["silver"]), "silver-rate-today/")}{tile("चाँदी", inr(s / 100), "प्रति 10 ग्राम", "", "silver-rate-today/")}</div>{UPD}')
     qs = [("आज चाँदी का भाव क्या है?", f"{TD} को चाँदी का सूचक भाव <b>{inr(s)}</b> प्रति kg, यानी लगभग {inr(s / 100)} प्रति 10 ग्राम है।"),
           ("चाँदी पर कितना GST लगता है?", "चाँदी और चाँदी के गहनों पर 3% GST लगता है, गहनों पर मेकिंग चार्ज अलग।")]
     fh, fld = faq(qs)
