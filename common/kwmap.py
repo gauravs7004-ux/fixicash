@@ -116,7 +116,12 @@ def keywords(site, path):
         k = T(last); return (k, [f"{k} online", f"{k} india", f"{k} 2026", f"free {k}"])
     if site == "fixicash":
         if "/" in p:
-            fuel, city = p.split("/"); f = "petrol" if fuel.startswith("petrol") else "diesel"; c = T(city).title()
+            fuel, city = p.split("/", 1); c = T(city).title()
+            if fuel.startswith("lpg"):
+                return (f"lpg cylinder price in {c.lower()} today", [f"{c} gas cylinder rate", f"{CITY_HI.get(city, c)} में गैस सिलेंडर का भाव", f"14.2 kg lpg price {c.lower()}"])
+            if not fuel.startswith(("petrol", "diesel")):
+                k = T(fuel); return (f"{k} {c.lower()}", [f"{k} in {c.lower()}"])
+            f = "petrol" if fuel.startswith("petrol") else "diesel"
             return (f"{f} price in {c.lower()} today", [f"{c} {f} rate", f"aaj {c.lower()} mein {f} ka rate", f"{CITY_HI.get(city, c)} में {'पेट्रोल' if f == 'petrol' else 'डीज़ल'} का भाव", f"{f} price {c.lower()}"])
         k = T(last); return (k, [f"{k} online", f"{k} hindi", f"free {k}"])
     if site == "fixicards":

@@ -127,6 +127,7 @@ def fix_title(site, title, kw):
     t = html.unescape(title); b = BRAND[site]
     if site == "fixicards" and "Where to Use It, Caps, Points Value & Fee Waiver" in t:
         t = t.replace("Where to Use It, Caps, Points Value & Fee Waiver", "Benefits, Best Use, Points Value & Fee Waiver")
+    orig = t
     if not has(kw, t):
         core, sep, tail = (t.rpartition(" | ") if " | " in t else (t, "", ""))
         if dev(core):  # Hindi title: add the Roman-script search phrase people type
@@ -135,6 +136,7 @@ def fix_title(site, title, kw):
         else:
             core = f"{nice(kw)}: {core}"
         t = core + (sep + tail if sep else "")
+        if len(t) > 75 and len(orig) <= 75: t = orig  # don't push a title past what Google shows
     if len(t) > 72 and t.endswith(" | " + b):
         t = t[: -len(" | " + b)]
     return t
