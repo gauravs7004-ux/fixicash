@@ -96,3 +96,6 @@ table.t td:first-child{white-space:nowrap}
 .tile span.ch.eq{background-color:rgba(255,255,255,.78)!important;border-color:var(--line)!important}
 .chips{line-height:2.1;font-size:.95rem}.chips a{white-space:nowrap}
 .note+h2{margin-top:28px}
+/* mobile menu: light panel to match the light header (links were dark on dark) */
+body.mo .nav{background:#fff;border-top:1px solid var(--line,#e7e6e2);border-bottom:1px solid var(--line,#e7e6e2);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);gap:2px}
+body.mo .nav a{color:var(--text);padding:12px;font-size:16px}
