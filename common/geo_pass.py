@@ -14,6 +14,7 @@ import html, json, os, re, sys
 AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot",
            "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "DuckAssistBot"]
 MARK = "<!--geo-pass-->"
+GSC_FILE = "google5a5eee99af298820.html"  # owner's Search Console HTML-file verification token (same Google account for every site)
 SKIP_DIRS = {"assets", "netlify", "node_modules", "og", "fonts", ".git", "img", "images", "static", "api"}
 
 
@@ -71,6 +72,8 @@ def main(site, root):
         if add:
             t = re.sub(r"</head>", MARK + add + "</head>", t, count=1, flags=re.I)
             open(p, "w", encoding="utf-8").write(t)
+    gp = os.path.join(root, GSC_FILE)
+    if not os.path.exists(gp): open(gp, "w").write("google-site-verification: " + GSC_FILE)
     # llms.txt
     lp = os.path.join(root, "llms.txt")
     if not os.path.exists(lp) and rows:
