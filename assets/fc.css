@@ -99,3 +99,6 @@ table.t td:first-child{white-space:nowrap}
 /* mobile menu: light panel to match the light header (links were dark on dark) */
 body.mo .nav{background:#fff;border-top:1px solid var(--line,#e7e6e2);border-bottom:1px solid var(--line,#e7e6e2);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);gap:2px}
 body.mo .nav a{color:var(--text);padding:12px;font-size:16px}
+
+/* phone: tables fit the screen */
+@media(max-width:520px){.t{font-size:13px!important}.t td,.t th{padding:9px 6px!important}.t th{font-size:11.5px!important;letter-spacing:0!important}}
