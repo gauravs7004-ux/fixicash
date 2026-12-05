@@ -1,6 +1,10 @@
 {
  "note": "Latest record first. Gold/silver: indicative national rates without GST, per 10 g (gold) and per kg (silver). Fuel: per litre, set by oil companies. LPG: 14.2 kg domestic cylinder. USD: RBI/interbank close.",
  "history": [
+  {"date": "2026-12-05",
+   "usd": 93.00,
+   "fuel": {"delhi": [102.12, 95.20], "mumbai": [111.21, 97.83], "kolkata": [113.51, 99.82], "chennai": [107.74, 99.55], "bengaluru": [111.68, 99.56], "hyderabad": [116.15, 104.23]},
+   "lpg": {"delhi": 942, "mumbai": 941.5, "kolkata": 968, "chennai": 957.5, "bengaluru": 944.5, "hyderabad": 994, "jaipur": 945.5, "noida": 939.5, "gurugram": 950.5, "chandigarh": 951.5}},
   {"date": "2026-12-04",
    "gold": {"24": 127700, "22": 116970, "18": 95770},
    "silver": 159510,
